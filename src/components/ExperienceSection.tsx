@@ -1,4 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
+import { useGSAP } from '@gsap/react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 interface ExperienceItem {
   id: string;
@@ -13,7 +20,61 @@ interface ExperienceItem {
 }
 
 export const ExperienceSection: React.FC = () => {
+  const containerRef = useRef<HTMLElement>(null);
+  const watermarkRef = useRef<HTMLDivElement>(null);
+  const timelineRef = useRef<HTMLDivElement>(null);
   const [filter, setFilter] = useState<'all' | 'education' | 'project' | 'work'>('all');
+
+  useGSAP(
+    () => {
+      const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (isReduced) return;
+
+      const mm = gsap.matchMedia();
+
+      mm.add('(min-width: 768px)', () => {
+        if (watermarkRef.current) {
+          gsap.fromTo(
+            watermarkRef.current,
+            { y: -30 },
+            {
+              y: 60,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: containerRef.current,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 0.8,
+              },
+            }
+          );
+        }
+
+        if (timelineRef.current) {
+          const items = timelineRef.current.querySelectorAll('.timeline-item');
+          gsap.fromTo(
+            items,
+            { opacity: 0, y: 20 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.6,
+              stagger: 0.08,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: timelineRef.current,
+                start: 'top 80%',
+                toggleActions: 'play none none reverse',
+              },
+            }
+          );
+        }
+      });
+
+      return () => mm.revert();
+    },
+    { scope: containerRef, dependencies: [filter] }
+  );
 
   const items: ExperienceItem[] = [
     {
@@ -180,14 +241,30 @@ export const ExperienceSection: React.FC = () => {
   });
 
   return (
-    <section id="experience" className="py-20 md:py-28 border-b border-[#23252e] bg-[#0e0f12]">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section
+      id="experience"
+      ref={containerRef}
+      className="py-20 md:py-28 border-b border-[#23252e] bg-[#0e0f12] relative overflow-hidden"
+    >
+      {/* Background Watermark Numeral */}
+      <div
+        ref={watermarkRef}
+        aria-hidden="true"
+        className="watermark-numeral absolute top-8 right-6 lg:right-20 pointer-events-none select-none font-editorial text-[16vw] leading-none font-bold z-0 will-change-transform"
+      >
+        06
+      </div>
+
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
         {/* Section Header */}
         <div className="mb-12 pb-4 border-b border-[#1c1e26] flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <span className="text-xs uppercase tracking-widest text-amber-500/90 font-medium block mb-1">
-              06 · Chronology & Record
-            </span>
+            <div className="flex items-center gap-2 mb-1.5 font-mono text-xs">
+              <span className="w-2 h-2 rounded-full bg-amber-400" />
+              <span className="uppercase tracking-widest text-amber-500/90 font-medium">
+                06 · CHRONOLOGY & RECORD
+              </span>
+            </div>
             <h2 className="font-editorial text-3xl sm:text-4xl text-zinc-100 font-normal">
               Curriculum Vitae & Experience
             </h2>
@@ -197,7 +274,7 @@ export const ExperienceSection: React.FC = () => {
           </div>
 
           {/* Minimalist Filter Bar */}
-          <div className="flex items-center gap-1 border-b border-zinc-800 text-xs">
+          <div className="flex items-center gap-1 border-b border-zinc-800 text-xs font-mono">
             {[
               { key: 'all', label: `All (${items.length})` },
               { key: 'education', label: 'Education' },
@@ -207,7 +284,7 @@ export const ExperienceSection: React.FC = () => {
               <button
                 key={tab.key}
                 onClick={() => setFilter(tab.key as any)}
-                className={`px-3 py-2 text-xs transition-colors border-b-2 -mb-[1px] ${
+                className={`px-3 py-2 text-xs transition-colors border-b-2 -mb-[1px] cursor-pointer ${
                   filter === tab.key
                     ? 'border-amber-400 text-zinc-100 font-medium'
                     : 'border-transparent text-zinc-400 hover:text-zinc-200'
@@ -220,11 +297,14 @@ export const ExperienceSection: React.FC = () => {
         </div>
 
         {/* Timeline Entries */}
-        <div className="divide-y divide-[#1c1e26] border-y border-[#1c1e26]">
+        <div
+          ref={timelineRef}
+          className="divide-y divide-[#1c1e26] border-y border-[#1c1e26]"
+        >
           {filteredItems.map((item) => (
             <div
               key={item.id}
-              className="py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start group hover:bg-[#14151a]/40 px-2 sm:px-4 transition-colors"
+              className="timeline-item py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start group hover:bg-[#14151a]/40 px-2 sm:px-4 transition-colors rounded"
             >
               {/* Left Column: Date & Meta (4 cols) */}
               <div className="lg:col-span-4 space-y-2">

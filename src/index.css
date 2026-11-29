@@ -17,8 +17,38 @@
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     background-color: #0e0f12;
     color: #f4f4f6;
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
     scroll-padding-top: 80px;
+  }
+
+  /* Lenis smooth scrolling rules */
+  html.lenis, html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  .lenis.lenis-smooth iframe {
+    pointer-events: none;
+  }
+
+  /* Editorial Watermark Numerals: Exquisitely subtle depth layers in both themes */
+  .watermark-numeral {
+    color: rgba(255, 255, 255, 0.038) !important;
+  }
+
+  html.light .watermark-numeral {
+    color: rgba(20, 21, 26, 0.04) !important;
   }
 
   body {
@@ -95,8 +125,11 @@ html.light .bg-\[\#14151a\] {
 }
 
 html.light .bg-\[\#14151a\]\/40,
-html.light .bg-\[\#14151a\]\/70 {
+html.light .bg-\[\#14151a\]\/60,
+html.light .bg-\[\#14151a\]\/70,
+html.light .chapter-transition-banner {
   background-color: #f5f4ee !important;
+  border-color: #e4e1d8 !important;
 }
 
 html.light .bg-\[\#1f2128\] {

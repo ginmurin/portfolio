@@ -13,15 +13,16 @@ import { Footer } from './components/Footer';
 import { ProjectDetailModal } from './components/ProjectDetailModal';
 import { PROJECTS } from './data/projectsData';
 import { Project } from './types';
+import { useSmoothScroll, scrollToTarget } from './hooks/useSmoothScroll';
 
 export default function App() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
+  // Initialize Lenis smooth scroll and ScrollTrigger synchronization
+  useSmoothScroll({ isModalOpen: Boolean(selectedProject) });
+
   const handleOpenContact = () => {
-    const contactElement = document.getElementById('contact');
-    if (contactElement) {
-      contactElement.scrollIntoView({ behavior: 'smooth' });
-    }
+    scrollToTarget('#contact');
   };
 
   return (

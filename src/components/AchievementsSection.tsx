@@ -1,5 +1,12 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { CheckCircle2 } from 'lucide-react';
+import { useGSAP } from '@gsap/react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 interface Achievement {
   id: string;
@@ -13,6 +20,80 @@ interface Achievement {
 }
 
 export const AchievementsSection: React.FC = () => {
+  const containerRef = useRef<HTMLElement>(null);
+  const watermarkRef = useRef<HTMLDivElement>(null);
+  const bannerRef = useRef<HTMLDivElement>(null);
+  const certsContainerRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (isReduced) return;
+
+      const mm = gsap.matchMedia();
+
+      mm.add('(min-width: 768px)', () => {
+        if (watermarkRef.current) {
+          gsap.fromTo(
+            watermarkRef.current,
+            { y: -30 },
+            {
+              y: 60,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: containerRef.current,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 0.8,
+              },
+            }
+          );
+        }
+
+        if (bannerRef.current) {
+          gsap.fromTo(
+            bannerRef.current,
+            { opacity: 0, y: 25 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.8,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: bannerRef.current,
+                start: 'top 80%',
+                toggleActions: 'play none none reverse',
+              },
+            }
+          );
+        }
+
+        if (certsContainerRef.current) {
+          const cards = certsContainerRef.current.querySelectorAll('.cert-card');
+          gsap.fromTo(
+            cards,
+            { opacity: 0, y: 25 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.6,
+              stagger: 0.12,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: certsContainerRef.current,
+                start: 'top 80%',
+                toggleActions: 'play none none reverse',
+              },
+            }
+          );
+        }
+      });
+
+      return () => mm.revert();
+    },
+    { scope: containerRef }
+  );
+
   const pitchPerfect: Achievement = {
     id: 'pitchperfect-2026',
     title: 'Top 10 Finalist ("The Magic 10") — PitchPerfect 2026',
@@ -89,13 +170,29 @@ export const AchievementsSection: React.FC = () => {
   ];
 
   return (
-    <section id="achievements" className="py-20 md:py-28 border-b border-[#23252e] bg-[#0e0f12]">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section
+      id="achievements"
+      ref={containerRef}
+      className="py-20 md:py-28 border-b border-[#23252e] bg-[#0e0f12] relative overflow-hidden"
+    >
+      {/* Background Watermark Numeral */}
+      <div
+        ref={watermarkRef}
+        aria-hidden="true"
+        className="watermark-numeral absolute top-8 right-6 lg:right-20 pointer-events-none select-none font-editorial text-[16vw] leading-none font-bold z-0 will-change-transform"
+      >
+        07
+      </div>
+
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
         {/* Section Header */}
         <div className="mb-12 pb-4 border-b border-[#1c1e26]">
-          <span className="text-xs uppercase tracking-widest text-amber-500/90 font-medium block mb-1">
-            07 · Honors & Credentials
-          </span>
+          <div className="flex items-center gap-2 mb-1.5 font-mono text-xs">
+            <span className="w-2 h-2 rounded-full bg-amber-400" />
+            <span className="uppercase tracking-widest text-amber-500/90 font-medium">
+              07 · HONORS & CREDENTIALS
+            </span>
+          </div>
           <h2 className="font-editorial text-3xl sm:text-4xl text-zinc-100 font-normal">
             Achievements & Certifications
           </h2>
@@ -105,10 +202,13 @@ export const AchievementsSection: React.FC = () => {
         </div>
 
         {/* Featured PitchPerfect Competition Banner */}
-        <div className="mb-12 p-6 sm:p-8 rounded-lg bg-[#14151a] border border-amber-600/40 relative overflow-hidden">
+        <div
+          ref={bannerRef}
+          className="mb-12 p-6 sm:p-8 rounded-lg bg-[#14151a] border border-amber-600/40 relative overflow-hidden shadow-xl"
+        >
           <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-4 border-b border-[#23252e] mb-4">
             <div>
-              <span className="text-xs uppercase tracking-widest text-amber-400 font-medium block mb-1">
+              <span className="text-xs uppercase tracking-widest text-amber-400 font-medium block mb-1 font-mono">
                 {pitchPerfect.category}
               </span>
               <h3 className="font-editorial text-2xl sm:text-3xl text-zinc-100 font-normal">
@@ -143,11 +243,14 @@ export const AchievementsSection: React.FC = () => {
         </div>
 
         {/* 2x2 Certifications Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div
+          ref={certsContainerRef}
+          className="grid grid-cols-1 md:grid-cols-2 gap-8"
+        >
           {certifications.map((item) => (
             <div
               key={item.id}
-              className="p-6 rounded-lg bg-[#14151a] border border-[#23252e] hover:border-zinc-700 transition-colors flex flex-col justify-between space-y-4"
+              className="cert-card p-6 rounded-lg bg-[#14151a] border border-[#23252e] hover:border-zinc-700 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between space-y-4"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between text-xs pb-3 border-b border-[#23252e]">
@@ -163,7 +266,7 @@ export const AchievementsSection: React.FC = () => {
                   {item.title}
                 </h4>
 
-                <div className="text-xs text-amber-500/80 font-medium">
+                <div className="text-xs text-amber-500/80 font-medium font-mono">
                   {item.issuer}
                 </div>
 
