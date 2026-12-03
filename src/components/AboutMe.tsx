@@ -142,7 +142,7 @@ export const AboutMe: React.FC = () => {
                   <ul className="space-y-1 text-zinc-300">
                     <li><strong className="text-zinc-200">English:</strong> Working Proficiency (Technical Documentation & Specifications)</li>
                     <li><strong className="text-zinc-200">Filipino:</strong> Native / Bilingual</li>
-                    <li><strong className="text-zinc-200">Japanese:</strong> Basic Level (Hiragana, Katakana, Basic Kanji)</li>
+                    <li><strong className="text-zinc-200">Japanese:</strong> Beginner (Pre-N5 / N5 — Hiragana & Katakana)</li>
                   </ul>
                 </div>
 

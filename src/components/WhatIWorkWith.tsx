@@ -162,7 +162,7 @@ export const WhatIWorkWith: React.FC = () => {
       technologies: [
         'English (Working Proficiency)',
         'Filipino (Native / Bilingual)',
-        'Japanese (Basic Level — Hiragana, Katakana, Basic Kanji)'
+        'Japanese (Beginner, Pre-N5 / N5 — Hiragana & Katakana)'
       ]
     }
   ];
