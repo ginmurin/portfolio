@@ -149,14 +149,16 @@ export const AchievementsSection: React.FC = () => {
       id: 'ibm-cybersecurity',
       title: 'Cybersecurity Fundamentals Digital Credential',
       issuer: 'IBM SkillsBuild',
-      date: 'November 2026',
+      date: 'November 23, 2026',
       category: 'Security Assurance',
       description:
         'Earned official digital credential from IBM SkillsBuild validating fundamental mastery in threat landscape analysis, defense-in-depth network security, cryptography, and vulnerability management.',
       verifiedDetails: [
-        'Digital Credential issued by IBM SkillsBuild.',
+        'Digital Credential issued by IBM SkillsBuild via Credly.',
         'Demonstrated foundational principles of network defense, data integrity, and access controls.'
       ],
+      credentialUrl: 'https://www.credly.com/badges/dec4e7fe-6062-43a0-8c53-9866fc1791cd/public_url',
+      credentialLabel: 'Verify Credly Badge',
       tags: ['Cybersecurity', 'IBM SkillsBuild', 'Network Defense', 'Cryptography', 'Data Protection']
     },
     {
