@@ -232,6 +232,22 @@ export const AchievementsSection: React.FC = () => {
       tags: ['AWS', 'Cloud Fundamentals', 'Great Learning']
     },
     {
+      id: 'ibm-ai-fundamentals',
+      title: 'Artificial Intelligence Fundamentals',
+      issuer: 'IBM SkillsBuild',
+      date: 'July 23, 2026',
+      category: 'Artificial Intelligence',
+      description:
+        'Earned official IBM SkillsBuild digital credential covering core AI concepts, machine learning, deep learning, natural language processing, computer vision, and AI ethics.',
+      verifiedDetails: [
+        'Digital Credential issued by IBM SkillsBuild via Credly.',
+        'Validated foundational understanding of AI workflows, neural networks, and responsible AI.'
+      ],
+      credentialUrl: 'https://www.credly.com/badges/b5e9f0bb-0e9a-4e7b-aa5e-f421477f7538/public_url',
+      credentialLabel: 'Verify Credly Badge',
+      tags: ['Artificial Intelligence', 'IBM SkillsBuild', 'Machine Learning', 'NLP', 'AI Ethics']
+    },
+    {
       id: 'citu-java-oop',
       title: 'Java Object-Oriented Programming Certification Exam',
       issuer: 'Cebu Institute of Technology – University & CodeChum',
@@ -244,6 +260,22 @@ export const AchievementsSection: React.FC = () => {
         'Verified via official CodeChum platform assessment.'
       ],
       tags: ['Java 17', 'OOP Principles', 'Data Structures', 'CodeChum', 'CIT-U']
+    },
+    {
+      id: 'sololearn-html',
+      title: 'Introduction to HTML — Course Certificate',
+      issuer: 'Sololearn',
+      date: 'January 31, 2025',
+      category: 'Web Fundamentals',
+      description:
+        'Earned the Sololearn Course Certificate in Introduction to HTML, validating proficiency in semantic HTML5 structure, forms, accessibility, and modern web document standards.',
+      verifiedDetails: [
+        'Official Course Certificate (ID: CC-BJHQCJY1) issued by Sololearn.',
+        'Completed all interactive coding modules and assessments.'
+      ],
+      credentialUrl: 'https://www.sololearn.com/certificates/CC-BJHQCJY1',
+      credentialLabel: 'Verify Certificate',
+      tags: ['HTML5', 'Web Development', 'Sololearn', 'Frontend']
     }
   ];
 
