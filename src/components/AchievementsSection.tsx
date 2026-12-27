@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { CheckCircle2 } from 'lucide-react';
+import { CheckCircle2, ExternalLink } from 'lucide-react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -16,6 +16,8 @@ interface Achievement {
   category: string;
   description: string;
   verifiedDetails?: string[];
+  credentialUrl?: string;
+  credentialLabel?: string;
   tags: string[];
 }
 
@@ -112,45 +114,35 @@ export const AchievementsSection: React.FC = () => {
 
   const certifications: Achievement[] = [
     {
-      id: 'citu-java-oop',
-      title: 'Java Object-Oriented Programming Certification Exam',
-      issuer: 'Cebu Institute of Technology – University & CodeChum',
-      date: 'May 03, 2025',
-      category: 'Timed Examination',
-      description:
-        'Passed the formal timed Java certification examination validating core competency in Object-Oriented Programming principles, algorithmic data structures, inheritance hierarchies, and clean exception handling.',
-      verifiedDetails: [
-        'Demonstrated practical Java OOP design patterns (Strategy, Factory, Polymorphism).',
-        'Verified via official CodeChum platform assessment.'
-      ],
-      tags: ['Java 17', 'OOP Principles', 'Data Structures', 'CodeChum', 'CIT-U']
-    },
-    {
-      id: 'aws-cloud-foundations',
-      title: 'AWS Academy Graduate — Cloud Foundations',
+      id: 'aws-cloud-architecting',
+      title: 'AWS Academy Graduate — Cloud Architecting',
       issuer: 'Amazon Web Services Training and Certification',
-      date: 'October 2026',
+      date: 'December 04, 2026',
       category: 'Cloud Architecture',
       description:
-        'Completed AWS Academy Cloud Foundations training covering essential cloud architecture, security & compliance (IAM, VPC), core compute (EC2), scalable storage (S3), relational databases (RDS), and cost optimization.',
+        'Completed AWS Academy Cloud Architecting training covering resilient, high-availability cloud infrastructure design, multi-tier architectures, VPC networking, automated scaling, decoupled messaging, and disaster recovery.',
       verifiedDetails: [
-        'Training Badge earned from Amazon Web Services Training and Certification.',
-        'Hands-on labs across core cloud infrastructure, networking, and access policies.'
+        'Training Badge earned from Amazon Web Services Training and Certification via Credly.',
+        'Hands-on architectural labs covering VPCs, Elastic Load Balancing, Auto Scaling, and serverless patterns.'
       ],
-      tags: ['AWS Cloud', 'Cloud Architecture', 'IAM & VPC', 'EC2 & S3', 'AWS Academy']
+      credentialUrl: 'https://www.credly.com/badges/37afbf70-28ad-4bb5-a7fd-9f6aed56e817/public_url',
+      credentialLabel: 'Verify Credly Badge',
+      tags: ['AWS Cloud', 'Cloud Architecting', 'High Availability', 'VPC & Scaling', 'AWS Academy']
     },
     {
       id: 'aws-genai-foundations',
       title: 'AWS Academy Graduate — Generative AI Foundations',
       issuer: 'Amazon Web Services Training and Certification',
-      date: 'November 2026',
+      date: 'November 20, 2026',
       category: 'Artificial Intelligence',
       description:
         'Completed specialized AWS Academy training covering Generative AI principles, foundation models, prompt engineering, generative application workflows, and AWS generative AI ecosystem services.',
       verifiedDetails: [
-        'Training Badge earned from Amazon Web Services Training and Certification.',
+        'Training Badge earned from Amazon Web Services Training and Certification via Credly.',
         'Foundational principles in LLM deployment, model evaluation, and prompt engineering.'
       ],
+      credentialUrl: 'https://www.credly.com/badges/97071f69-cc9e-4008-a435-c1f9a1a6c773/public_url',
+      credentialLabel: 'Verify Credly Badge',
       tags: ['Generative AI', 'Foundation Models', 'Prompt Engineering', 'AWS Academy', 'Cloud AI']
     },
     {
@@ -166,6 +158,92 @@ export const AchievementsSection: React.FC = () => {
         'Demonstrated foundational principles of network defense, data integrity, and access controls.'
       ],
       tags: ['Cybersecurity', 'IBM SkillsBuild', 'Network Defense', 'Cryptography', 'Data Protection']
+    },
+    {
+      id: 'ai-ready-asean',
+      title: 'AI Ready ASEAN — Certificate of Completion',
+      issuer: 'ASEAN Foundation (Supported by Google.org)',
+      date: 'October 31, 2026',
+      category: 'Artificial Intelligence',
+      description:
+        'Completed all 15 chapters of the 12-hour AI Ready ASEAN learning modules on AIClassASEAN.org, covering AI fundamentals, responsible and ethical AI, prompt engineering, and practical AI applications.',
+      verifiedDetails: [
+        'Official Certificate of Completion issued by ASEAN Foundation (Youth Category).',
+        'Completed 15 structured AI learning modules totaling 12 hours of training.'
+      ],
+      tags: ['AI Ready ASEAN', 'ASEAN Foundation', 'Google.org', 'Responsible AI', 'AI Literacy']
+    },
+    {
+      id: 'aws-cloud-foundations',
+      title: 'AWS Academy Graduate — Cloud Foundations',
+      issuer: 'Amazon Web Services Training and Certification',
+      date: 'October 12, 2026',
+      category: 'Cloud Architecture',
+      description:
+        'Completed AWS Academy Cloud Foundations training covering essential cloud architecture, security & compliance (IAM, VPC), core compute (EC2), scalable storage (S3), relational databases (RDS), and cost optimization.',
+      verifiedDetails: [
+        'Training Badge earned from Amazon Web Services Training and Certification via Credly.',
+        'Hands-on labs across core cloud infrastructure, networking, and access policies.'
+      ],
+      credentialUrl: 'https://www.credly.com/badges/482654bb-87c1-4f8b-bb13-9564de99f74c',
+      credentialLabel: 'Verify Credly Badge',
+      tags: ['AWS Cloud', 'Cloud Architecture', 'IAM & VPC', 'EC2 & S3', 'AWS Academy']
+    },
+    {
+      id: 'teknoy-edge-1',
+      title: 'Teknoy Edge 1 — Guide to Using AI',
+      issuer: 'Cebu Institute of Technology – University (CREATE) · OpenLearning',
+      date: 'October 31, 2026',
+      category: 'Applied AI',
+      description:
+        'Achieved 100% course completion in CIT-U CREATE’s Teknoy Edge 1 program on OpenLearning, focusing on practical AI workflows, critical evaluation of AI outputs, and responsible academic and professional AI adoption.',
+      verifiedDetails: [
+        '100% Course Completion verified on OpenLearning (CIT-U CREATE).',
+        'Applied AI productivity and ethical usage frameworks.'
+      ],
+      tags: ['Teknoy Edge', 'CIT-U CREATE', 'OpenLearning', 'Applied AI']
+    },
+    {
+      id: 'code-org-hour-of-ai',
+      title: 'Mix & Move with AI: Hour of AI',
+      issuer: 'Code.org',
+      date: 'September 2026',
+      category: 'Artificial Intelligence',
+      description:
+        'Earned the Code.org Hour of AI Certificate of Completion for completing interactive machine learning and AI fundamentals modules.',
+      verifiedDetails: [
+        'Official Certificate of Completion issued by Code.org.',
+        'Completed hands-on AI and algorithmic thinking exercises.'
+      ],
+      tags: ['Hour of AI', 'Code.org', 'AI Fundamentals']
+    },
+    {
+      id: 'great-learning-aws-beginners',
+      title: 'AWS For Beginners — Course Completion',
+      issuer: 'Great Learning',
+      date: 'August 2026',
+      category: 'Cloud Fundamentals',
+      description:
+        'Completed the AWS For Beginners curriculum on Great Learning, covering foundational AWS services, cloud deployment models, and core infrastructure concepts.',
+      verifiedDetails: [
+        'Completed all 14 video modules, 2 assessments, and 5 course resources.',
+        'Verified course completion on Great Learning Olympus.'
+      ],
+      tags: ['AWS', 'Cloud Fundamentals', 'Great Learning']
+    },
+    {
+      id: 'citu-java-oop',
+      title: 'Java Object-Oriented Programming Certification Exam',
+      issuer: 'Cebu Institute of Technology – University & CodeChum',
+      date: 'May 03, 2025',
+      category: 'Timed Examination',
+      description:
+        'Passed the formal timed Java certification examination validating core competency in Object-Oriented Programming principles, algorithmic data structures, inheritance hierarchies, and clean exception handling.',
+      verifiedDetails: [
+        'Demonstrated practical Java OOP design patterns (Strategy, Factory, Polymorphism).',
+        'Verified via official CodeChum platform assessment.'
+      ],
+      tags: ['Java 17', 'OOP Principles', 'Data Structures', 'CodeChum', 'CIT-U']
     }
   ];
 
@@ -197,7 +275,7 @@ export const AchievementsSection: React.FC = () => {
             Achievements & Certifications
           </h2>
           <p className="text-zinc-400 text-sm mt-2 max-w-2xl font-light">
-            Verified competition honors, AWS Academy credentials, IBM SkillsBuild certifications, and timed programming exams.
+            Verified competition honors, AWS Academy Credly badges, AI Ready ASEAN & IBM SkillsBuild credentials, and timed programming exams.
           </p>
         </div>
 
@@ -286,15 +364,29 @@ export const AchievementsSection: React.FC = () => {
                 )}
               </div>
 
-              <div className="pt-3 border-t border-[#23252e] flex flex-wrap gap-1.5 font-mono text-[11px]">
-                {item.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-400"
+              <div className="pt-3 border-t border-[#23252e] space-y-3">
+                {item.credentialUrl && (
+                  <a
+                    href={item.credentialUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-mono text-amber-400 hover:text-amber-300 transition-colors"
                   >
-                    {tag}
-                  </span>
-                ))}
+                    <span>{item.credentialLabel || 'Verify Credential'}</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                )}
+
+                <div className="flex flex-wrap gap-1.5 font-mono text-[11px]">
+                  {item.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-400"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
           ))}
